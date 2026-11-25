@@ -5,6 +5,8 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.views.generic import CreateView
 from django.contrib import auth
 from django.urls import  reverse_lazy
+from rest_framework.authtoken.models import Token
+from mysite import settings
 from .forms import SignUpForm, LoginForm, UpdateUserForm, UpdateProfileForm
 from  django.contrib import messages
 from blog.models import Post
@@ -29,10 +31,11 @@ class SignUpView(CreateView):
         form = self.form_class(request.POST)
         if form.is_valid():
             user = form.save()
+            user.backend = 'django.contrib.auth.backends.ModelBackend'
             auth.login(request, user)
             username = form.cleaned_data.get('username')
             messages.success(request, f'Аккаунт создан для {username}')
-            return redirect(to='/')
+            return redirect(to=settings.LOGIN_REDIRECT_URL)
         return render(request, self.template_name, {'form': form})
 
 class CustomLoginView(LoginView):
@@ -76,3 +79,21 @@ def author_profile(request, username):
         'profile': profile,
         'posts': posts,
     })
+
+@login_required
+def api_tokens(request):
+    token = Token.objects.get(user=request.user)
+
+    if request.method == 'POST':
+        action = request.POST.get('action')
+
+        if action == 'create' and not token:
+            token = Token.objects.create(user=request.user)
+
+        elif action == 'replace' and token:
+            token.delete()
+            token = Token.objects.create(user=request.user)
+
+        return redirect(to='api_tokens')
+
+    return render(request, 'registration/api_tokens.html', {'token': token})

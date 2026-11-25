@@ -1,5 +1,5 @@
 from django.urls import  path
-from .views import SignUpView, CustomLoginView, profile, author_profile
+from .views import SignUpView, CustomLoginView, profile, author_profile, api_tokens
 from django.contrib.auth import views as auth_views
 
 urlpatterns = [
@@ -13,4 +13,5 @@ urlpatterns = [
                                                 name='logout'),
     path('profile/', profile, name='user-profile'),
     path('author/<str:username>/', author_profile, name='author-profile'),
+    path('profile/api_tokens/', api_tokens, name='api_tokens')
 ]

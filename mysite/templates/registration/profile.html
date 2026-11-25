@@ -45,9 +45,10 @@
                     <label>О себе:</label> {{ profile_form.bio }}
                 </div>
             </div>
-            <br><br>
+            <br><a href="{% url 'api_tokens' %}">API-Токены</a><br>
+
             <button type="submit">Сохранить изменения</button>
-            <button type="reset">Сбросить</button>
+            <button type="button" onclick="window.location.href='{% url 'user-profile' %}'">Сбросить</button>
         </form>
     </div>
 {% endblock content %}
