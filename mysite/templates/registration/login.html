@@ -9,12 +9,13 @@
     <input type="submit" value="Войти">
 
 </form>
-
+<p>Нет аккаунта? <a href="{% url 'signup' %}">Зарегистрироваться</a> </p>
+<br>
 <form action="{% url 'social:begin' 'github' %}" method="post" style="display:inline;">
         {% csrf_token %}
         <a href="#" onclick="parentNode.submit();">Войти через GitHub</a>
 </form>
-
+<br>
 <form action="{% url 'social:begin' 'google-oauth2' %}" method="post" style="display:inline;">
         {% csrf_token %}
         <a href="#" onclick="parentNode.submit();">Войти через Google</a>
